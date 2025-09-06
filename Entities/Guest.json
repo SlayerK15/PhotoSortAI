@@ -1,0 +1,53 @@
+{
+  "name": "Guest",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full name of the guest"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address for photo delivery"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "reference_photo_url": {
+      "type": "string",
+      "description": "Reference photo for facial recognition"
+    },
+    "event_name": {
+      "type": "string",
+      "description": "Event the guest attended"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "photos_matched": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of photos matched to this guest"
+    },
+    "last_delivery": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time photos were delivered"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes about the guest"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}

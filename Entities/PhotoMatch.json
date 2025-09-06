@@ -1,0 +1,62 @@
+{
+  "name": "PhotoMatch",
+  "type": "object",
+  "properties": {
+    "photo_id": {
+      "type": "string",
+      "description": "ID of the matched photo"
+    },
+    "guest_id": {
+      "type": "string",
+      "description": "ID of the matched guest"
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score of the match (0-1)"
+    },
+    "match_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "rejected",
+        "delivered"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "User who reviewed this match"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the photo was delivered to the guest"
+    },
+    "face_coordinates": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "description": "Bounding box coordinates of the detected face"
+    }
+  },
+  "required": [
+    "photo_id",
+    "guest_id",
+    "confidence_score"
+  ]
+}

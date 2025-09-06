@@ -1,0 +1,72 @@
+{
+  "name": "Photo",
+  "type": "object",
+  "properties": {
+    "filename": {
+      "type": "string",
+      "description": "Original filename of the photo"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL to the stored photo file"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "URL to the thumbnail version"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "File size in bytes"
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      }
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "uploaded",
+        "processing",
+        "completed",
+        "failed"
+      ],
+      "default": "uploaded"
+    },
+    "faces_detected": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of faces detected in the photo"
+    },
+    "event_name": {
+      "type": "string",
+      "description": "Name of the event this photo belongs to"
+    },
+    "photographer": {
+      "type": "string",
+      "description": "Name of the photographer"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags associated with the photo"
+    },
+    "processed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When processing was completed"
+    }
+  },
+  "required": [
+    "filename",
+    "file_url"
+  ]
+}
